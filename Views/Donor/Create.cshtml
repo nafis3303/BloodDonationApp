@@ -1,0 +1,75 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model BloodDonationApp.EF.Tables.Donor
+
+@{
+    ViewData["Title"] = "Create Donor";
+}
+
+<h2>Create Donor</h2>
+
+<form action="/Donor/Create" method="post">
+
+    @Html.ValidationSummary()
+
+    <div>
+        <label for="FullName">Full Name</label>
+        <input type="text" name="FullName" id="FullName" value="@Model?.FullName" />
+        @Html.ValidationMessage("FullName")
+    </div>
+
+    <br />
+
+    <div>
+        <label for="BloodGroup">Blood Group</label>
+
+        <select name="BloodGroup" id="BloodGroup">
+            <option value="">Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+        </select>
+
+        @Html.ValidationMessage("BloodGroup")
+    </div>
+
+    <br />
+
+    <div>
+        <label for="ContactNo">Contact No</label>
+        <input type="text" name="ContactNo" id="ContactNo" value="@Model?.ContactNo" />
+        @Html.ValidationMessage("ContactNo")
+    </div>
+
+    <br />
+
+    <div>
+        <label for="City">City</label>
+        <input type="text" name="City" id="City" value="@Model?.City" />
+        @Html.ValidationMessage("City")
+    </div>
+
+    <br />
+
+    <div>
+        <label for="LastDonationDate">Last Donation Date</label>
+        <input type="date" name="LastDonationDate" id="LastDonationDate" />
+    </div>
+
+    <br />
+
+    <button type="submit">Create</button>
+
+</form>
+
+<br />
+
+<a href="/Donor/Index">Back to List</a>

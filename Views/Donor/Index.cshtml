@@ -1,0 +1,48 @@
+﻿@model List<BloodDonationApp.EF.Tables.Donor>
+
+@{
+    ViewData["Title"] = "Donors";
+}
+
+<h2>Registered Donors</h2>
+
+<a href="/Donor/Create">Create Donor</a> |
+<a href="/Donor/FilterByBloodGroup">Filter by Blood Group</a> |
+<a href="/Donor/RecentDonors">Recent Donors</a> |
+<a href="/Donor/DonationCounts">Donation Counts</a> |
+<a href="/Donor/TotalVolume">Total Volume</a>
+
+<br />
+<br />
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Blood Group</th>
+            <th>Contact No</th>
+            <th>City</th>
+            <th>Last Donation Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var donor in Model)
+        {
+            <tr>
+                <td>@donor.DonorId</td>
+                <td>@donor.FullName</td>
+                <td>@donor.BloodGroup</td>
+                <td>@donor.ContactNo</td>
+                <td>@donor.City</td>
+                <td>@donor.LastDonationDate</td>
+                <td>
+                    <a href="/Donor/Details/@donor.DonorId">Details</a> |
+                    <a href="/Donor/Edit/@donor.DonorId">Edit</a> |
+                    <a href="/Donor/Delete/@donor.DonorId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

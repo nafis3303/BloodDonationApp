@@ -1,0 +1,34 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<BloodDonationApp.EF.Tables.Donor>
+
+@{
+    ViewData["Title"] = "Recent Donors";
+}
+
+<h2>Donors by Last Donation Date</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>City</th>
+        <th>Last Donation Date</th>
+    </tr>
+    @foreach (var donor in Model)
+    {
+        <tr>
+            <td>@donor.DonorId</td>
+            <td>@donor.FullName</td>
+            <td>@donor.BloodGroup</td>
+            <td>@donor.City</td>
+            <td>@donor.LastDonationDate</td>
+        </tr>
+    }
+</table>
+
+<a href="/Donor/Index">Back to List</a>
